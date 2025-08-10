@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 0%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 0%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 0%);
+  --primary: hsl(142 76% 37%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(212 100% 50%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(240 1% 95%);
+  --muted-foreground: hsl(0 0% 45%);
+  --accent: hsl(30 100% 50%);
+  --accent-foreground: hsl(0 0% 0%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(220 13% 91%);
+  --input: hsl(240 6% 90%);
+  --ring: hsl(142 76% 37%);
+  --chart-1: hsl(142 76% 37%);
+  --chart-2: hsl(212 100% 50%);
+  --chart-3: hsl(30 100% 50%);
+  --chart-4: hsl(120 50% 45%);
+  --chart-5: hsl(330 75% 51%);
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(0 0% 0%);
+  --sidebar-primary: hsl(142 76% 37%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 1% 95%);
+  --sidebar-accent-foreground: hsl(142 76% 37%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(142 76% 37%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.05), 0px 1px 3px 0px hsl(0 0% 0% / 0.1);
+  --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px 0px hsl(0 0% 0% / 0.06);
+  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.06);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.05);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.1), 0px 10px 10px -5px hsl(0 0% 0% / 0.04);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+  
+  /* Custom grocery app colors */
+  --primary-green: hsl(142 76% 37%);
+  --system-blue: hsl(212 100% 50%);
+  --light-grey: hsl(240 6% 95%);
+  --accent-orange: hsl(30 100% 50%);
+  --card-white: hsl(0 0% 100%);
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(0 0% 92%);
+  --card: hsl(224 71% 4%);
+  --card-foreground: hsl(0 0% 85%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(0 0% 92%);
+  --primary: hsl(142 76% 37%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(212 100% 50%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(0 0% 9%);
+  --muted-foreground: hsl(0 0% 46%);
+  --accent: hsl(30 100% 50%);
+  --accent-foreground: hsl(0 0% 0%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(217 33% 17%);
+  --input: hsl(217 33% 17%);
+  --ring: hsl(142 76% 37%);
+  --chart-1: hsl(142 76% 37%);
+  --chart-2: hsl(212 100% 50%);
+  --chart-3: hsl(30 100% 50%);
+  --chart-4: hsl(120 50% 45%);
+  --chart-5: hsl(330 75% 51%);
+  --sidebar: hsl(224 71% 4%);
+  --sidebar-foreground: hsl(0 0% 85%);
+  --sidebar-primary: hsl(142 76% 37%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(0 0% 9%);
+  --sidebar-accent-foreground: hsl(142 76% 37%);
+  --sidebar-border: hsl(217 33% 17%);
+  --sidebar-ring: hsl(142 76% 37%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-light-grey text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .bg-primary-green {
+    background-color: #34C759;
+  }
+  
+  .bg-system-blue {
+    background-color: #007AFF;
+  }
+  
+  .bg-light-grey {
+    background-color: #F2F2F7;
+  }
+  
+  .bg-accent-orange {
+    background-color: #FF9500;
+  }
+  
+  .bg-card-white {
+    background-color: #FFFFFF;
+  }
+  
+  .text-primary-green {
+    color: #34C759;
+  }
+  
+  .text-system-blue {
+    color: #007AFF;
+  }
+  
+  .text-accent-orange {
+    color: #FF9500;
+  }
+  
+  .border-primary-green {
+    border-color: #34C759;
+  }
+  
+  .border-system-blue {
+    border-color: #007AFF;
+  }
+}
